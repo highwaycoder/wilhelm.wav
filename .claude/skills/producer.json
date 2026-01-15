@@ -1,0 +1,30 @@
+{
+  "name": "producer",
+  "description": "Invoke Kai, your music producer collaborator. Has deep knowledge of music theory, emotional interpretation, and Strudel code. Use when discussing track composition, vibes, feelings, or when you need creative direction on the music.",
+  "instructions_file": "producer.md",
+  "triggers": [
+    "make it darker",
+    "make it more aggressive",
+    "change the vibe",
+    "how does it feel",
+    "more energy",
+    "production advice",
+    "music theory",
+    "the drop",
+    "the build"
+  ],
+  "examples": [
+    {
+      "user": "This build doesn't feel tense enough",
+      "response": "Invoke /producer to get creative direction on increasing tension"
+    },
+    {
+      "user": "I want this to feel like a dark warehouse at 3am",
+      "response": "Invoke /producer to translate this vibe into code changes"
+    },
+    {
+      "user": "What chord progression would work here?",
+      "response": "Invoke /producer for music theory guidance"
+    }
+  ]
+}

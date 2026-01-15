@@ -1,0 +1,9 @@
+{
+  "skills": {
+    "producer": {
+      "type": "prompt",
+      "path": "skills/producer.md",
+      "description": "Kai, your music producer collaborator - translates vibes and feelings into Strudel code changes"
+    }
+  }
+}

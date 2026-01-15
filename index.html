@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wilhelm - Strudel Recording</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 900px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #1a1a2e;
+      color: #eee;
+    }
+    h1 { color: #7c3aed; margin-bottom: 5px; }
+    .subtitle { color: #888; margin-bottom: 30px; }
+    button {
+      padding: 12px 24px;
+      margin: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+    #playBtn { background: #22c55e; color: white; }
+    #playBtn:hover { background: #16a34a; }
+    #stopBtn { background: #ef4444; color: white; }
+    #stopBtn:hover { background: #dc2626; }
+    #recordBtn { background: #7c3aed; color: white; }
+    #recordBtn:hover { background: #6d28d9; }
+    #recordBtn.recording { background: #ef4444; animation: pulse 1s infinite; }
+    #recordBtn:disabled { background: #666; cursor: not-allowed; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+    #status {
+      margin-top: 20px;
+      padding: 15px;
+      background: #2d2d44;
+      border-radius: 6px;
+      font-family: monospace;
+      white-space: pre-wrap;
+    }
+    textarea {
+      width: 100%;
+      height: 350px;
+      font-family: 'Fira Code', 'Consolas', monospace;
+      font-size: 14px;
+      padding: 15px;
+      background: #0d0d1a;
+      color: #a5f3fc;
+      border: 1px solid #333;
+      border-radius: 6px;
+      resize: vertical;
+      box-sizing: border-box;
+    }
+    .controls { margin: 20px 0; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    label { color: #aaa; }
+    input[type="number"] {
+      padding: 8px;
+      background: #2d2d44;
+      border: 1px solid #444;
+      color: #eee;
+      border-radius: 4px;
+      width: 80px;
+    }
+    .info {
+      margin-top: 30px;
+      padding: 15px;
+      background: #1e1e30;
+      border-radius: 6px;
+      border-left: 3px solid #7c3aed;
+      font-size: 14px;
+    }
+    .info code { background: #2d2d44; padding: 2px 6px; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <h1>Wilhelm</h1>
+  <p class="subtitle">Strudel pattern recorder with WAV export</p>
+
+  <label for="code">Strudel Code:</label>
+  <textarea id="code">// Your Strudel pattern here
+// Example: simple drum pattern
+stack(
+  s("bd*2, ~ sd"),
+  s("hh*8").gain(0.4)
+).slow(2)</textarea>
+
+  <div class="controls">
+    <div>
+      <label for="duration">Duration (sec):</label>
+      <input type="number" id="duration" value="30" min="1" max="600">
+    </div>
+    <div>
+      <button id="playBtn">Play</button>
+      <button id="stopBtn">Stop</button>
+      <button id="recordBtn" disabled>Record & Export WAV</button>
+    </div>
+  </div>
+
+  <div id="status">Click "Play" to initialize audio and preview your pattern.</div>
+
+  <div class="info">
+    <strong>How to use:</strong><br>
+    1. Paste your Strudel code above<br>
+    2. Click <code>Play</code> to preview (this also initializes audio)<br>
+    3. Set recording duration<br>
+    4. Click <code>Record & Export WAV</code> to capture and download
+  </div>
+
+  <script type="module" src="/main.js"></script>
+</body>
+</html>

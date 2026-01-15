@@ -1,0 +1,16 @@
+# Output files
+*.wav
+
+# Dependencies
+node_modules/
+
+# Build artifacts
+dist/
+
+# OS files
+.DS_Store
+nul
+
+# Editor
+.vscode/
+*.swp
